@@ -469,5 +469,6 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape' && documen
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); },{threshold:.1}).observe(v);})();
 </script>
 <script src="js/droplets.js?v=2" defer></script>
+<script src="js/progress.js?v=1" defer></script>
 </body>
 </html>
