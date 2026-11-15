@@ -9,24 +9,24 @@
   var ctx = c.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
   function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); document.body.appendChild(c);
-  var N = W < 600 ? 28 : 55, drops = [], t0 = performance.now(), DUR = 3200;
+  var N = W < 600 ? 22 : 40, drops = [], t0 = performance.now(), DUR = 4200;
   for (var i = 0; i < N; i++) drops.push({
     x: Math.random() * W, y: Math.random() * H * 0.6 - 40,
-    r: 3 + Math.random() * 7, v: 0, g: 0.05 + Math.random() * 0.12,
-    delay: Math.random() * 900, a: 0, trail: []
+    r: 9 + Math.random() * 16, v: 0, g: 0.05 + Math.random() * 0.12,
+    delay: Math.random() * 1200, a: 0, trail: []
   });
   function draw(now) {
     var el = now - t0;
     ctx.clearRect(0, 0, W, H);
-    var fade = el > DUR - 700 ? Math.max(0, (DUR - el) / 700) : 1;
+    var fade = el > DUR - 900 ? Math.max(0, (DUR - el) / 900) : 1;
     drops.forEach(function (d) {
       if (el < d.delay) return;
       d.a = Math.min(1, d.a + 0.06);
       d.v += d.g * (el - d.delay > 500 ? 1 : 0.15);
       d.y += d.v;
-      d.trail.push([d.x, d.y]); if (d.trail.length > 14) d.trail.shift();
+      d.trail.push([d.x, d.y]); if (d.trail.length > 22) d.trail.shift();
       ctx.globalAlpha = d.a * fade * 0.5;
-      ctx.strokeStyle = 'rgba(160,210,255,.55)'; ctx.lineWidth = d.r * 0.5; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(160,210,255,.55)'; ctx.lineWidth = d.r * 0.6; ctx.lineCap = 'round';
       ctx.beginPath();
       d.trail.forEach(function (p, k) { k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
       ctx.stroke();
