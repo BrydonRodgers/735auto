@@ -228,6 +228,45 @@ main:focus{outline:none}
 @keyframes carFade{to{opacity:1}}
 @keyframes carSweep{0%{transform:translateX(-120px) skewX(-18deg)}22%,100%{transform:translateX(700px) skewX(-18deg)}}
 @keyframes carFoam{0%{opacity:0;transform:translateY(6px) scale(.5)}25%{opacity:.9}100%{opacity:0;transform:translateY(-22px) scale(1.25)}}
+
+/* HOME PRICES + HOW + STICKY CTA (2026-11-24) */
+.hero-from{color:var(--green2)}
+.home-prices,.how{max-width:1100px;margin:0 auto;padding:64px 20px 8px}
+.home-prices .section-sub{text-align:center;color:var(--muted);margin:0 auto 32px;max-width:560px}
+.hp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.hp-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 12px;text-align:center;transition:transform .3s,border-color .3s}
+.hp-card:hover{transform:translateY(-5px);border-color:var(--green)}
+.hp-name{font-family:var(--fh);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--light);margin-bottom:10px;min-height:2.3em;display:flex;align-items:center;justify-content:center}
+.hp-amt{font-family:var(--fh);font-weight:900;font-size:2rem;color:var(--green2)}
+.hp-addons{margin-top:28px;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px;text-align:center}
+.hp-addons-title{font-family:var(--fh);font-weight:800;text-transform:uppercase;font-size:.9rem;letter-spacing:.05em;color:var(--white);margin-bottom:16px}
+.hp-addons ul{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 28px;text-align:left}
+.hp-addons li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--border2);padding:7px 0;color:var(--body);font-size:.92rem}
+.hp-addons li b{color:var(--green2);font-family:var(--fh)}
+.hp-cta{text-align:center;margin-top:28px}
+.how{padding-bottom:40px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.how-step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 22px;text-align:center}
+.how-n{width:42px;height:42px;line-height:42px;border-radius:50%;margin:0 auto 14px;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.4);color:var(--green2);font-family:var(--fh);font-weight:900}
+.how-step h3{font-family:var(--fh);color:var(--white);font-size:1.05rem;margin-bottom:8px}
+.how-step p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.sticky-cta{display:none}
+@media(max-width:900px){.hp-grid{grid-template-columns:repeat(3,1fr)}.hp-addons ul{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .hp-grid{grid-template-columns:repeat(2,1fr)}
+  .hp-addons ul,.how-grid{grid-template-columns:1fr}
+  .home-prices,.how{padding-top:48px}
+  .wa-float{display:none}
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.94);border-top:1px solid var(--border2);backdrop-filter:blur(8px)}
+  .sticky-cta a{flex:1;text-align:center;padding:13px 10px;border-radius:50px;font-family:var(--fh);font-weight:700;font-size:.85rem;text-decoration:none}
+  .sticky-cta .sc-prices{border:1.5px solid var(--green);color:var(--green2)}
+  .sticky-cta .sc-wa{background:var(--wa);color:#fff}
+  body{padding-bottom:70px}
+  .hero{padding-top:72px}
+  .hero-banner{margin-top:24px}
+}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "457ba0426bcc4d208f756c5e76f6ae54"}'></script><!-- cf-web-analytics -->
 </head>
@@ -285,13 +324,13 @@ main:focus{outline:none}
   <section class="hero reveal">
     <div class="hero-badge">🇿🇦 Born in 7357 · Langebaan &amp; Saldanha Bay</div>
     <h1>Doorstep car care<br>for the <span class="hl-green">West Coast.</span></h1>
-    <p>ChromeWorkx is BROD TRADERS' Vehicle Care Division — mobile car wash and detailing that comes to you. Scheduled fleet washing for Saldanha Bay IDZ businesses, and on-demand doorstep washes for Langebaan homes.</p>
+    <p>Mobile car wash &amp; detailing that comes to you. <strong class="hero-from">Washes from R120</strong> — no hidden extras, book on WhatsApp.</p>
     <div class="hero-ctas">
       <a href="https://wa.me/27827286274?text=Hi%2C%20I%27d%20like%20to%20book%20a%20wash" class="btn-primary" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
         Book a Wash — WhatsApp
       </a>
-      <a href="services.html" class="btn-secondary">See Our Services</a>
+      <a href="#prices" class="btn-secondary">See Prices ↓</a>
     </div>
     <svg class="car" viewBox="0 0 600 190" aria-hidden="true" focusable="false" width="600" height="190">
       <defs>
@@ -315,23 +354,43 @@ main:focus{outline:none}
     </figure>
   </section>
 
-  <!-- STATS -->
-  <section class="stats-grid">
-    <div class="stat-card reveal">
-      <div class="stat-num">Level 1</div>
-      <div class="stat-lbl">B-BBEE Status</div>
+  <!-- PRICES -->
+  <section class="home-prices" id="prices">
+    <div class="section-label reveal">Our Prices</div>
+    <h2 class="section-title reveal">Real prices. No guessing.</h2>
+    <p class="section-sub reveal">The price you see is the price you pay. We come to your door.</p>
+    <div class="hp-grid">
+      <div class="hp-card reveal"><div class="hp-name">Hatchback</div><div class="hp-amt">R120</div></div>
+      <div class="hp-card reveal"><div class="hp-name">Bakkie</div><div class="hp-amt">R140</div></div>
+      <div class="hp-card reveal"><div class="hp-name">SUV</div><div class="hp-amt">R160</div></div>
+      <div class="hp-card reveal"><div class="hp-name">Taxi / 7-Seater</div><div class="hp-amt">R220</div></div>
+      <div class="hp-card reveal"><div class="hp-name">Bus</div><div class="hp-amt">R500</div></div>
     </div>
-    <div class="stat-card reveal">
-      <div class="stat-num">100%</div>
-      <div class="stat-lbl">Black-Owned EME</div>
+    <div class="hp-addons reveal">
+      <div class="hp-addons-title">Detailing &amp; add-ons</div>
+      <ul>
+        <li><span>Full Valet</span><b>R800</b></li>
+        <li><span>Polish</span><b>R700</b></li>
+        <li><span>Polish + Ceramic Coat</span><b>R1200</b></li>
+        <li><span>Headlight Restoration</span><b>R400</b></li>
+        <li><span>Engine Bay Clean</span><b>R300</b></li>
+        <li><span>Claybar + Polish</span><b>R950</b></li>
+      </ul>
+      <a href="pricing.html" class="value-link">See the full price list →</a>
     </div>
-    <div class="stat-card reveal">
-      <div class="stat-num">2</div>
-      <div class="stat-lbl">Integrated Service Lines</div>
+    <div class="hp-cta reveal">
+      <a href="https://wa.me/27827286274?text=Hi%2C%20I%27d%20like%20to%20book%20a%20wash" class="btn-primary" target="_blank" rel="noopener">Book on WhatsApp — 082 728 6274</a>
     </div>
-    <div class="stat-card reveal">
-      <div class="stat-num">3</div>
-      <div class="stat-lbl">Consumer Wash Tiers</div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="section-label reveal">How it works</div>
+    <h2 class="section-title reveal">Three steps. Zero queues.</h2>
+    <div class="how-grid">
+      <div class="how-step reveal"><div class="how-n">1</div><h3>Message us</h3><p>Send your vehicle type and area on WhatsApp.</p></div>
+      <div class="how-step reveal"><div class="how-n">2</div><h3>We confirm a slot</h3><p>Pick the time that suits you — we confirm the price up front.</p></div>
+      <div class="how-step reveal"><div class="how-n">3</div><h3>We come to you</h3><p>Home, work or site. Your car is sparkling when we leave.</p></div>
     </div>
   </section>
 
@@ -371,6 +430,26 @@ main:focus{outline:none}
     </div>
   </div>
 
+  <!-- STATS -->
+  <section class="stats-grid">
+    <div class="stat-card reveal">
+      <div class="stat-num">Level 1</div>
+      <div class="stat-lbl">B-BBEE Status</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Black-Owned EME</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num">2</div>
+      <div class="stat-lbl">Integrated Service Lines</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num">3</div>
+      <div class="stat-lbl">Consumer Wash Tiers</div>
+    </div>
+  </section>
+
   <!-- TRUST STRIP -->
   <div class="trust reveal">
     <div class="trust-i"><span>✓</span> Langebaan &amp; Saldanha Bay IDZ</div>
@@ -390,6 +469,10 @@ main:focus{outline:none}
   </section>
 </main>
 
+<nav class="sticky-cta" aria-label="Quick actions">
+  <a href="#prices" class="sc-prices">Prices</a>
+  <a href="https://wa.me/27827286274?text=Hi%2C%20I%27d%20like%20to%20book%20a%20wash" class="sc-wa" target="_blank" rel="noopener">Book on WhatsApp</a>
+</nav>
 <footer>
   <div class="foot-inner">
     <div class="foot-brand">
